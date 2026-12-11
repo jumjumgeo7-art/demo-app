@@ -1,22 +1,17 @@
 "use client";
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
 
 export default function Login() {
-  const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
+  const [message, setMessage] = useState('');
 
   const handleLogin = (e) => {
     e.preventDefault();
-    
-    // ٹیسٹ کے لیے یوزر اور پاس ورڈ
     if (email === 'admin@test.com' && password === '123456') {
-      // کامیابی پر ڈیش بورڈ پر بھیجیں
-      router.push('/dashboard');
+      setMessage('✔️ کامیابی! آپ لاگ ان ہو گئے ہیں۔');
     } else {
-      setError('غلط ای میل یا پاس ورڈ!');
+      setMessage('❌ غلط ای میل یا پاس ورڈ!');
     }
   };
 
@@ -26,7 +21,7 @@ export default function Login() {
         <h1 style={{ textAlign: 'center', marginBottom: '10px', color: '#1f2937' }}>🚚 Distribution App</h1>
         <p style={{ textAlign: 'center', marginBottom: '30px', color: '#6b7280' }}>Welcome Back</p>
         
-        {error && <p style={{ color: 'red', textAlign: 'center', marginBottom: '15px' }}>{error}</p>}
+        {message && <p style={{ textAlign: 'center', marginBottom: '15px', color: message.includes('کامیابی') ? 'green' : 'red' }}>{message}</p>}
 
         <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
           <input 
@@ -53,4 +48,4 @@ export default function Login() {
       </div>
     </main>
   );
-    }
+  }
