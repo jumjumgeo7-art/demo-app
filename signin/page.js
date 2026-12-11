@@ -1,7 +1,9 @@
 "use client";
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 
 export default function Login() {
+  const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState('');
@@ -9,7 +11,11 @@ export default function Login() {
   const handleLogin = (e) => {
     e.preventDefault();
     if (email === 'admin@test.com' && password === '123456') {
-      setMessage('✔️ کامیابی! آپ لاگ ان ہو گئے ہیں۔');
+      setMessage('✔️ کامیابی! ڈیش بورڈ پر جا رہے ہیں...');
+      // 1 سیکنڈ بعد ڈیش بورڈ پر بھیجیں
+      setTimeout(() => {
+        router.push('/dashboard');
+      }, 1000);
     } else {
       setMessage('❌ غلط ای میل یا پاس ورڈ!');
     }
@@ -48,4 +54,4 @@ export default function Login() {
       </div>
     </main>
   );
-  }
+    }
