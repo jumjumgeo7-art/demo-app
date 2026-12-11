@@ -8,50 +8,67 @@ export default function App() {
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState('');
   
-  // ٹیبز
   const [activeTab, setActiveTab] = useState('staff');
+  const [searchTerm, setSearchTerm] = useState(''); // سرچ کا خانہ
 
   // لسٹس
   const [staffList, setStaffList] = useState([]);
   const [shopList, setShopList] = useState([]);
   const [productList, setProductList] = useState([]);
+  const [inventoryList, setInventoryList] = useState([]);
   const [orderList, setOrderList] = useState([]);
 
-  // فارم کے خانے (اسٹاف)
+  // اسٹاف فارم
   const [staffName, setStaffName] = useState('');
   const [staffPhone, setStaffPhone] = useState('');
   const [staffArea, setStaffArea] = useState('');
   const [staffRole, setStaffRole] = useState('Order Booker');
 
-  // فارم کے خانے (دکاندار)
+  // دکاندار فارم
   const [shopName, setShopName] = useState('');
   const [shopPhone, setShopPhone] = useState('');
   const [shopAddress, setShopAddress] = useState('');
   const [shopArea, setShopArea] = useState('');
   const [shopType, setShopType] = useState('Cash');
   const [shopBalance, setShopBalance] = useState('');
+  const [shopDiscount, setShopDiscount] = useState('0'); // ڈسکاؤنٹ
 
-  // فارم کے خانے (پروڈکٹ)
+  // پروڈکٹ فارم
   const [prodName, setProdName] = useState('');
   const [prodPrice, setProdPrice] = useState('');
   const [prodUnit, setProdUnit] = useState('KG');
   const [prodCategory, setProdCategory] = useState('');
   const [prodExpiry, setProdExpiry] = useState('');
+  const [prodQty, setProdQty] = useState('');
+  const [prodGst, setProdGst] = useState('0'); // جی ایس ٹی
+
+  // اسٹاک فارم
+  const [invProduct, setInvProduct] = useState('');
+  const [invQty, setInvQty] = useState('');
+  const [invPurchasePrice, setInvPurchasePrice] = useState('');
+  const [invDate, setInvDate] = useState('');
+
+  // آرڈر فارم
+  const [ordShop, setOrdShop] = useState('');
+  const [ordProduct, setOrdProduct] = useState('');
+  const [ordQty, setOrdQty] = useState('');
 
   const t = {
     en: {
       appName: "Distribution App", login: "Login", logout: "Logout",
       dashTitle: "Distributor Dashboard",
-      tabs: { staff: "Staff", shops: "Shops", products: "Products", orders: "Orders" },
-      addStaff: "Add New Staff", addShop: "Add New Shop", addProduct: "Add New Product", addOrder: "Place New Order",
-      name: "Name", phone: "Phone", address: "Address", price: "Price", area: "Area / Route", role: "Role", shopType: "Shop Type", balance: "Opening Balance", unit: "Unit", category: "Category", expiry: "Expiry Date", quantity: "Quantity", date: "Date", addBtn: "Add", listTitle: "Current List"
+      tabs: { staff: "Staff", shops: "Shops", products: "Products", inventory: "Inventory", orders: "Orders" },
+      addStaff: "Add New Staff", addShop: "Add New Shop", addProduct: "Add New Product", addInventory: "Add Stock (Purchase)", addOrder: "Place New Order",
+      name: "Name", phone: "Phone", address: "Address", price: "Price", area: "Area", role: "Role", shopType: "Shop Type", balance: "Opening Balance", unit: "Unit", category: "Category", expiry: "Expiry", quantity: "Quantity", date: "Date", addBtn: "Add", listTitle: "Current List",
+      purchasePrice: "Purchase Price", selectProduct: "Select Product", search: "Search...", discount: "Discount %", gst: "GST %", selectShop: "Select Shop", orderDetails: "Order Details", total: "Total Amount"
     },
     ur: {
       appName: "ڈسٹری بیوشن ایپ", login: "لاگ ان", logout: "لاگ آؤٹ",
       dashTitle: "ڈسٹری بیوٹر ڈیش بورڈ",
-      tabs: { staff: "اسٹاف", shops: "دکاندار", products: "پروڈکٹس", orders: "آرڈرز" },
-      addStaff: "نیا اسٹاف شامل کریں", addShop: "نیا دکاندار شامل کریں", addProduct: "نیا پروڈکٹ شامل کریں", addOrder: "نیا آرڈر لکھیں",
-      name: "نام", phone: "فون", address: "پتہ", price: "قیمت", area: "علاقہ / روٹ", role: "کردار", shopType: "دکان کی قسم", balance: "ابتدائی بقایا", unit: "یونٹ", category: "کیٹاگری", expiry: "ایکسپائری تاریخ", quantity: "مقدار", date: "تاریخ", addBtn: "شامل کریں", listTitle: "موجودہ لسٹ"
+      tabs: { staff: "اسٹاف", shops: "دکاندار", products: "پروڈکٹس", inventory: "اسٹاک", orders: "آرڈرز" },
+      addStaff: "نیا اسٹاف شامل کریں", addShop: "نیا دکاندار شامل کریں", addProduct: "نیا پروڈکٹ شامل کریں", addInventory: "اسٹاک / خریداری شامل کریں", addOrder: "نیا آرڈر لکھیں",
+      name: "نام", phone: "فون", address: "پتہ", price: "قیمت", area: "علاقہ", role: "کردار", shopType: "دکان کی قسم", balance: "ابتدائی بقایا", unit: "یونٹ", category: "کیٹاگری", expiry: "ایکسپائری", quantity: "تعداد", date: "تاریخ", addBtn: "شامل کریں", listTitle: "موجودہ لسٹ",
+      purchasePrice: "خریداری کی قیمت", selectProduct: "پروڈکٹ منتخب کریں", search: "تلاش کریں...", discount: "ڈسکاؤنٹ فیصد", gst: "جی ایس ٹی فیصد", selectShop: "دکاندار منتخب کریں", orderDetails: "آرڈر کی تفصیل", total: "کل رقم"
     }
   };
   const text = t[lang];
@@ -72,18 +89,38 @@ export default function App() {
       setStaffList([...staffList, { name: staffName, phone: staffPhone, area: staffArea, role: staffRole, date }]);
       setStaffName(''); setStaffPhone(''); setStaffArea('');
     } else if (activeTab === 'shops' && shopName && shopAddress) {
-      setShopList([...shopList, { name: shopName, phone: shopPhone, address: shopAddress, area: shopArea, type: shopType, balance: shopBalance, date }]);
-      setShopName(''); setShopPhone(''); setShopAddress(''); setShopArea(''); setShopBalance('');
+      setShopList([...shopList, { name: shopName, phone: shopPhone, address: shopAddress, area: shopArea, type: shopType, balance: shopBalance, discount: shopDiscount, date }]);
+      setShopName(''); setShopPhone(''); setShopAddress(''); setShopArea(''); setShopBalance(''); setShopDiscount('0');
     } else if (activeTab === 'products' && prodName && prodPrice) {
-      setProductList([...productList, { name: prodName, price: prodPrice, unit: prodUnit, category: prodCategory, expiry: prodExpiry, date }]);
-      setProdName(''); setProdPrice(''); setProdCategory(''); setProdExpiry('');
-    } else if (activeTab === 'orders') {
-      // آرڈر کا لاجک بعد میں آئے گا
-      alert("آرڈر کا سسٹم جلد آ رہا ہے!");
+      setProductList([...productList, { name: prodName, price: prodPrice, unit: prodUnit, category: prodCategory, expiry: prodExpiry, qty: prodQty, gst: prodGst, date }]);
+      setProdName(''); setProdPrice(''); setProdCategory(''); setProdExpiry(''); setProdQty(''); setProdGst('0');
+    } else if (activeTab === 'inventory' && invProduct && invQty) {
+      setInventoryList([...inventoryList, { product: invProduct, qty: invQty, purchasePrice: invPurchasePrice, date: invDate || date }]);
+      setInvProduct(''); setInvQty(''); setInvPurchasePrice(''); setInvDate('');
+    } else if (activeTab === 'orders' && ordShop && ordProduct && ordQty) {
+      const selectedProd = productList.find(p => p.name === ordProduct);
+      const price = selectedProd ? Number(selectedProd.price) : 0;
+      const gst = selectedProd ? Number(selectedProd.gst) : 0;
+      const subTotal = price * Number(ordQty);
+      const gstAmount = (subTotal * gst) / 100;
+      const total = subTotal + gstAmount;
+      
+      setOrderList([...orderList, { shop: ordShop, product: ordProduct, qty: ordQty, price, gst, total, date }]);
+      setOrdShop(''); setOrdProduct(''); setOrdQty('');
     }
   };
 
   const toggleLang = () => setLang(lang === 'en' ? 'ur' : 'en');
+
+  // سرچ فنکشن
+  const filterList = (list) => {
+    if (!searchTerm) return list;
+    return list.filter(item => 
+      (item.name && item.name.toLowerCase().includes(searchTerm.toLowerCase())) ||
+      (item.product && item.product.toLowerCase().includes(searchTerm.toLowerCase())) ||
+      (item.shop && item.shop.toLowerCase().includes(searchTerm.toLowerCase()))
+    );
+  };
 
   if (!isLoggedIn) {
     return (
@@ -114,17 +151,27 @@ export default function App() {
         </div>
       </div>
 
-      {/* ٹیبز */}
       <div style={{ display: 'flex', gap: '10px', marginTop: '20px', flexWrap: 'wrap' }}>
-        <button onClick={() => setActiveTab('staff')} style={{ flex: 1, minWidth: '80px', padding: '10px', background: activeTab === 'staff' ? '#3b82f6' : '#1e293b', color: '#fff', border: 'none', borderRadius: '5px' }}>{text.tabs.staff}</button>
-        <button onClick={() => setActiveTab('shops')} style={{ flex: 1, minWidth: '80px', padding: '10px', background: activeTab === 'shops' ? '#3b82f6' : '#1e293b', color: '#fff', border: 'none', borderRadius: '5px' }}>{text.tabs.shops}</button>
-        <button onClick={() => setActiveTab('products')} style={{ flex: 1, minWidth: '80px', padding: '10px', background: activeTab === 'products' ? '#3b82f6' : '#1e293b', color: '#fff', border: 'none', borderRadius: '5px' }}>{text.tabs.products}</button>
-        <button onClick={() => setActiveTab('orders')} style={{ flex: 1, minWidth: '80px', padding: '10px', background: activeTab === 'orders' ? '#3b82f6' : '#1e293b', color: '#fff', border: 'none', borderRadius: '5px' }}>{text.tabs.orders}</button>
+        <button onClick={() => { setActiveTab('staff'); setSearchTerm(''); }} style={{ flex: 1, minWidth: '80px', padding: '10px', background: activeTab === 'staff' ? '#3b82f6' : '#1e293b', color: '#fff', border: 'none', borderRadius: '5px' }}>{text.tabs.staff}</button>
+        <button onClick={() => { setActiveTab('shops'); setSearchTerm(''); }} style={{ flex: 1, minWidth: '80px', padding: '10px', background: activeTab === 'shops' ? '#3b82f6' : '#1e293b', color: '#fff', border: 'none', borderRadius: '5px' }}>{text.tabs.shops}</button>
+        <button onClick={() => { setActiveTab('products'); setSearchTerm(''); }} style={{ flex: 1, minWidth: '80px', padding: '10px', background: activeTab === 'products' ? '#3b82f6' : '#1e293b', color: '#fff', border: 'none', borderRadius: '5px' }}>{text.tabs.products}</button>
+        <button onClick={() => { setActiveTab('inventory'); setSearchTerm(''); }} style={{ flex: 1, minWidth: '80px', padding: '10px', background: activeTab === 'inventory' ? '#3b82f6' : '#1e293b', color: '#fff', border: 'none', borderRadius: '5px' }}>{text.tabs.inventory}</button>
+        <button onClick={() => { setActiveTab('orders'); setSearchTerm(''); }} style={{ flex: 1, minWidth: '80px', padding: '10px', background: activeTab === 'orders' ? '#3b82f6' : '#1e293b', color: '#fff', border: 'none', borderRadius: '5px' }}>{text.tabs.orders}</button>
       </div>
 
-      {/* فارم */}
+      {/* سرچ بار */}
+      <div style={{ marginTop: '20px' }}>
+        <input 
+          type="text" 
+          placeholder={text.search} 
+          value={searchTerm} 
+          onChange={e => setSearchTerm(e.target.value)} 
+          style={{ width: '100%', padding: '10px', borderRadius: '5px', border: 'none', background: '#1e293b', color: '#fff' }} 
+        />
+      </div>
+
       <div style={{ marginTop: '20px', background: '#1e293b', padding: '20px', borderRadius: '10px' }}>
-        <h2>{activeTab === 'staff' ? text.addStaff : activeTab === 'shops' ? text.addShop : activeTab === 'products' ? text.addProduct : text.addOrder}</h2>
+        <h2>{activeTab === 'staff' ? text.addStaff : activeTab === 'shops' ? text.addShop : activeTab === 'products' ? text.addProduct : activeTab === 'inventory' ? text.addInventory : text.addOrder}</h2>
         <form onSubmit={handleAdd} style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '10px' }}>
           
           {activeTab === 'staff' && (
@@ -150,6 +197,7 @@ export default function App() {
                 <option value="Credit">Credit (ادھار)</option>
               </select>
               <input type="number" placeholder={text.balance} value={shopBalance} onChange={e => setShopBalance(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: 'none' }} />
+              <input type="number" placeholder={text.discount} value={shopDiscount} onChange={e => setShopDiscount(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: 'none' }} />
             </>
           )}
 
@@ -165,41 +213,78 @@ export default function App() {
               </select>
               <input type="text" placeholder={text.category} value={prodCategory} onChange={e => setProdCategory(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: 'none' }} />
               <input type="date" value={prodExpiry} onChange={e => setProdExpiry(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: 'none' }} />
+              <input type="number" placeholder={text.quantity} value={prodQty} onChange={e => setProdQty(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: 'none' }} />
+              <select value={prodGst} onChange={e => setProdGst(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: 'none' }}>
+                <option value="0">GST 0%</option>
+                <option value="5">GST 5%</option>
+                <option value="17">GST 17%</option>
+              </select>
+            </>
+          )}
+
+          {activeTab === 'inventory' && (
+            <>
+              <select value={invProduct} onChange={e => setInvProduct(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: 'none' }}>
+                <option value="">{text.selectProduct}</option>
+                {productList.map((p, i) => <option key={i} value={p.name}>{p.name}</option>)}
+              </select>
+              <input type="number" placeholder={text.quantity} value={invQty} onChange={e => setInvQty(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: 'none' }} />
+              <input type="number" placeholder={text.purchasePrice} value={invPurchasePrice} onChange={e => setInvPurchasePrice(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: 'none' }} />
+              <input type="date" value={invDate} onChange={e => setInvDate(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: 'none' }} />
             </>
           )}
 
           {activeTab === 'orders' && (
-            <p style={{ color: '#94a3b8' }}>آرڈر کا سسٹم جلد شامل کیا جائے گا (ڈیٹا بیس کے ساتھ)۔</p>
+            <>
+              <select value={ordShop} onChange={e => setOrdShop(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: 'none' }}>
+                <option value="">{text.selectShop}</option>
+                {shopList.map((s, i) => <option key={i} value={s.name}>{s.name}</option>)}
+              </select>
+              <select value={ordProduct} onChange={e => setOrdProduct(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: 'none' }}>
+                <option value="">{text.selectProduct}</option>
+                {productList.map((p, i) => <option key={i} value={p.name}>{p.name} (Rs. {p.price})</option>)}
+              </select>
+              <input type="number" placeholder={text.quantity} value={ordQty} onChange={e => setOrdQty(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: 'none' }} />
+            </>
           )}
 
-          {activeTab !== 'orders' && (
-            <button type="submit" style={{ padding: '10px', background: '#3b82f6', color: '#fff', border: 'none', borderRadius: '5px' }}>{text.addBtn}</button>
-          )}
+          <button type="submit" style={{ padding: '10px', background: '#3b82f6', color: '#fff', border: 'none', borderRadius: '5px' }}>{text.addBtn}</button>
         </form>
       </div>
 
-      {/* لسٹ */}
       <div style={{ marginTop: '20px' }}>
         <h2>{text.listTitle}</h2>
-        {activeTab === 'staff' && staffList.map((item, i) => (
+        {activeTab === 'staff' && filterList(staffList).map((item, i) => (
           <li key={i} style={{ background: '#1e293b', padding: '10px', marginBottom: '5px', borderRadius: '5px', display: 'flex', justifyContent: 'space-between' }}>
             <span>👤 {item.name} ({item.role}) - 📞 {item.phone} - 📍 {item.area}</span>
             <span style={{ color: '#94a3b8', fontSize: '12px' }}>📅 {item.date}</span>
           </li>
         ))}
-        {activeTab === 'shops' && shopList.map((item, i) => (
+        {activeTab === 'shops' && filterList(shopList).map((item, i) => (
           <li key={i} style={{ background: '#1e293b', padding: '10px', marginBottom: '5px', borderRadius: '5px', display: 'flex', justifyContent: 'space-between' }}>
-            <span>🏪 {item.name} ({item.type}) - 📍 {item.area} - 💰 Bal: {item.balance}</span>
+            <span>🏪 {item.name} ({item.type}) - 📍 {item.area} - 💰 Bal: {item.balance} - Disc: {item.discount}%</span>
             <span style={{ color: '#94a3b8', fontSize: '12px' }}>📅 {item.date}</span>
           </li>
         ))}
-        {activeTab === 'products' && productList.map((item, i) => (
+        {activeTab === 'products' && filterList(productList).map((item, i) => (
           <li key={i} style={{ background: '#1e293b', padding: '10px', marginBottom: '5px', borderRadius: '5px', display: 'flex', justifyContent: 'space-between' }}>
-            <span>📦 {item.name} ({item.unit}) - 💰 {item.price} - 🏷️ {item.category} - ⏳ {item.expiry}</span>
+            <span>📦 {item.name} ({item.unit}) - 💰 {item.price} - Qty: {item.qty} - GST: {item.gst}%</span>
+            <span style={{ color: '#94a3b8', fontSize: '12px' }}>📅 {item.date}</span>
+          </li>
+        ))}
+        {activeTab === 'inventory' && filterList(inventoryList).map((item, i) => (
+          <li key={i} style={{ background: '#1e293b', padding: '10px', marginBottom: '5px', borderRadius: '5px', display: 'flex', justifyContent: 'space-between' }}>
+            <span>📥 {item.product} - Qty: {item.qty} - Purchase: {item.purchasePrice}</span>
+            <span style={{ color: '#94a3b8', fontSize: '12px' }}>📅 {item.date}</span>
+          </li>
+        ))}
+        {activeTab === 'orders' && filterList(orderList).map((item, i) => (
+          <li key={i} style={{ background: '#1e293b', padding: '10px', marginBottom: '5px', borderRadius: '5px', display: 'flex', justifyContent: 'space-between' }}>
+            <span>🛒 {item.shop} - {item.product} x {item.qty} - Total: Rs. {item.total}</span>
             <span style={{ color: '#94a3b8', fontSize: '12px' }}>📅 {item.date}</span>
           </li>
         ))}
       </div>
     </main>
   );
-    }
+}
