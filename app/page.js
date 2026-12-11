@@ -8,60 +8,79 @@ export default function App() {
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState('');
   
-  // ٹیبز کی حالت (کون سا ٹیب کھلا ہے)
+  // ٹیبز
   const [activeTab, setActiveTab] = useState('staff');
 
-  // ڈیٹا کی حالت
+  // لسٹس
   const [staffList, setStaffList] = useState([]);
   const [shopList, setShopList] = useState([]);
   const [productList, setProductList] = useState([]);
+  const [orderList, setOrderList] = useState([]);
 
-  // فارم کی حالت
-  const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [address, setAddress] = useState('');
-  const [price, setPrice] = useState('');
+  // فارم کے خانے (اسٹاف)
+  const [staffName, setStaffName] = useState('');
+  const [staffPhone, setStaffPhone] = useState('');
+  const [staffArea, setStaffArea] = useState('');
+  const [staffRole, setStaffRole] = useState('Order Booker');
+
+  // فارم کے خانے (دکاندار)
+  const [shopName, setShopName] = useState('');
+  const [shopPhone, setShopPhone] = useState('');
+  const [shopAddress, setShopAddress] = useState('');
+  const [shopArea, setShopArea] = useState('');
+  const [shopType, setShopType] = useState('Cash');
+  const [shopBalance, setShopBalance] = useState('');
+
+  // فارم کے خانے (پروڈکٹ)
+  const [prodName, setProdName] = useState('');
+  const [prodPrice, setProdPrice] = useState('');
+  const [prodUnit, setProdUnit] = useState('KG');
+  const [prodCategory, setProdCategory] = useState('');
+  const [prodExpiry, setProdExpiry] = useState('');
 
   const t = {
     en: {
       appName: "Distribution App", login: "Login", logout: "Logout",
       dashTitle: "Distributor Dashboard",
-      tabs: { staff: "Staff (Bookers)", shops: "Shops", products: "Products" },
-      addStaff: "Add New Staff", addShop: "Add New Shop", addProduct: "Add New Product",
-      name: "Name", phone: "Phone", address: "Address", price: "Price",
-      addBtn: "Add", listTitle: "Current List", noData: "No data added yet."
+      tabs: { staff: "Staff", shops: "Shops", products: "Products", orders: "Orders" },
+      addStaff: "Add New Staff", addShop: "Add New Shop", addProduct: "Add New Product", addOrder: "Place New Order",
+      name: "Name", phone: "Phone", address: "Address", price: "Price", area: "Area / Route", role: "Role", shopType: "Shop Type", balance: "Opening Balance", unit: "Unit", category: "Category", expiry: "Expiry Date", quantity: "Quantity", date: "Date", addBtn: "Add", listTitle: "Current List"
     },
     ur: {
       appName: "ڈسٹری بیوشن ایپ", login: "لاگ ان", logout: "لاگ آؤٹ",
       dashTitle: "ڈسٹری بیوٹر ڈیش بورڈ",
-      tabs: { staff: "اسٹاف (بکر)", shops: "دکاندار", products: "پروڈکٹس" },
-      addStaff: "نیا اسٹاف شامل کریں", addShop: "نیا دکاندار شامل کریں", addProduct: "نیا پروڈکٹ شامل کریں",
-      name: "نام", phone: "فون", address: "پتہ", price: "قیمت",
-      addBtn: "شامل کریں", listTitle: "موجودہ لسٹ", noData: "ابھی کوئی ڈیٹا شامل نہیں کیا گیا۔"
+      tabs: { staff: "اسٹاف", shops: "دکاندار", products: "پروڈکٹس", orders: "آرڈرز" },
+      addStaff: "نیا اسٹاف شامل کریں", addShop: "نیا دکاندار شامل کریں", addProduct: "نیا پروڈکٹ شامل کریں", addOrder: "نیا آرڈر لکھیں",
+      name: "نام", phone: "فون", address: "پتہ", price: "قیمت", area: "علاقہ / روٹ", role: "کردار", shopType: "دکان کی قسم", balance: "ابتدائی بقایا", unit: "یونٹ", category: "کیٹاگری", expiry: "ایکسپائری تاریخ", quantity: "مقدار", date: "تاریخ", addBtn: "شامل کریں", listTitle: "موجودہ لسٹ"
     }
   };
-
   const text = t[lang];
 
   const handleLogin = (e) => {
     e.preventDefault();
-    if (email === 'admin@test.com' && password === '123456') {
-      setIsLoggedIn(true);
-    } else {
-      setMessage('Wrong email or password!');
-    }
+    if (email === 'admin@test.com' && password === '123456') setIsLoggedIn(true);
+    else setMessage('Wrong email or password!');
   };
+
+  const getTodayDate = () => new Date().toLocaleDateString('en-GB');
 
   const handleAdd = (e) => {
     e.preventDefault();
-    if (activeTab === 'staff' && name && phone) {
-      setStaffList([...staffList, { name, phone }]);
-    } else if (activeTab === 'shops' && name && address) {
-      setShopList([...shopList, { name, address }]);
-    } else if (activeTab === 'products' && name && price) {
-      setProductList([...productList, { name, price }]);
+    const date = getTodayDate();
+
+    if (activeTab === 'staff' && staffName && staffPhone) {
+      setStaffList([...staffList, { name: staffName, phone: staffPhone, area: staffArea, role: staffRole, date }]);
+      setStaffName(''); setStaffPhone(''); setStaffArea('');
+    } else if (activeTab === 'shops' && shopName && shopAddress) {
+      setShopList([...shopList, { name: shopName, phone: shopPhone, address: shopAddress, area: shopArea, type: shopType, balance: shopBalance, date }]);
+      setShopName(''); setShopPhone(''); setShopAddress(''); setShopArea(''); setShopBalance('');
+    } else if (activeTab === 'products' && prodName && prodPrice) {
+      setProductList([...productList, { name: prodName, price: prodPrice, unit: prodUnit, category: prodCategory, expiry: prodExpiry, date }]);
+      setProdName(''); setProdPrice(''); setProdCategory(''); setProdExpiry('');
+    } else if (activeTab === 'orders') {
+      // آرڈر کا لاجک بعد میں آئے گا
+      alert("آرڈر کا سسٹم جلد آ رہا ہے!");
     }
-    setName(''); setPhone(''); setAddress(''); setPrice('');
   };
 
   const toggleLang = () => setLang(lang === 'en' ? 'ur' : 'en');
@@ -95,34 +114,92 @@ export default function App() {
         </div>
       </div>
 
-      {/* ٹیبز کے بٹن */}
-      <div style={{ display: 'flex', gap: '10px', marginTop: '20px' }}>
-        <button onClick={() => setActiveTab('staff')} style={{ flex: 1, padding: '10px', background: activeTab === 'staff' ? '#3b82f6' : '#1e293b', color: '#fff', border: 'none', borderRadius: '5px' }}>{text.tabs.staff}</button>
-        <button onClick={() => setActiveTab('shops')} style={{ flex: 1, padding: '10px', background: activeTab === 'shops' ? '#3b82f6' : '#1e293b', color: '#fff', border: 'none', borderRadius: '5px' }}>{text.tabs.shops}</button>
-        <button onClick={() => setActiveTab('products')} style={{ flex: 1, padding: '10px', background: activeTab === 'products' ? '#3b82f6' : '#1e293b', color: '#fff', border: 'none', borderRadius: '5px' }}>{text.tabs.products}</button>
+      {/* ٹیبز */}
+      <div style={{ display: 'flex', gap: '10px', marginTop: '20px', flexWrap: 'wrap' }}>
+        <button onClick={() => setActiveTab('staff')} style={{ flex: 1, minWidth: '80px', padding: '10px', background: activeTab === 'staff' ? '#3b82f6' : '#1e293b', color: '#fff', border: 'none', borderRadius: '5px' }}>{text.tabs.staff}</button>
+        <button onClick={() => setActiveTab('shops')} style={{ flex: 1, minWidth: '80px', padding: '10px', background: activeTab === 'shops' ? '#3b82f6' : '#1e293b', color: '#fff', border: 'none', borderRadius: '5px' }}>{text.tabs.shops}</button>
+        <button onClick={() => setActiveTab('products')} style={{ flex: 1, minWidth: '80px', padding: '10px', background: activeTab === 'products' ? '#3b82f6' : '#1e293b', color: '#fff', border: 'none', borderRadius: '5px' }}>{text.tabs.products}</button>
+        <button onClick={() => setActiveTab('orders')} style={{ flex: 1, minWidth: '80px', padding: '10px', background: activeTab === 'orders' ? '#3b82f6' : '#1e293b', color: '#fff', border: 'none', borderRadius: '5px' }}>{text.tabs.orders}</button>
       </div>
 
       {/* فارم */}
       <div style={{ marginTop: '20px', background: '#1e293b', padding: '20px', borderRadius: '10px' }}>
-        <h2>{activeTab === 'staff' ? text.addStaff : activeTab === 'shops' ? text.addShop : text.addProduct}</h2>
+        <h2>{activeTab === 'staff' ? text.addStaff : activeTab === 'shops' ? text.addShop : activeTab === 'products' ? text.addProduct : text.addOrder}</h2>
         <form onSubmit={handleAdd} style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '10px' }}>
-          <input type="text" placeholder={text.name} value={name} onChange={e => setName(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: 'none' }} />
           
-          {activeTab === 'staff' && <input type="text" placeholder={text.phone} value={phone} onChange={e => setPhone(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: 'none' }} />}
-          {activeTab === 'shops' && <input type="text" placeholder={text.address} value={address} onChange={e => setAddress(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: 'none' }} />}
-          {activeTab === 'products' && <input type="text" placeholder={text.price} value={price} onChange={e => setPrice(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: 'none' }} />}
-          
-          <button type="submit" style={{ padding: '10px', background: '#3b82f6', color: '#fff', border: 'none', borderRadius: '5px' }}>{text.addBtn}</button>
+          {activeTab === 'staff' && (
+            <>
+              <input type="text" placeholder={text.name} value={staffName} onChange={e => setStaffName(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: 'none' }} />
+              <input type="text" placeholder={text.phone} value={staffPhone} onChange={e => setStaffPhone(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: 'none' }} />
+              <input type="text" placeholder={text.area} value={staffArea} onChange={e => setStaffArea(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: 'none' }} />
+              <select value={staffRole} onChange={e => setStaffRole(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: 'none' }}>
+                <option value="Order Booker">Order Booker</option>
+                <option value="Salesman">Salesman</option>
+              </select>
+            </>
+          )}
+
+          {activeTab === 'shops' && (
+            <>
+              <input type="text" placeholder={text.name} value={shopName} onChange={e => setShopName(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: 'none' }} />
+              <input type="text" placeholder={text.phone} value={shopPhone} onChange={e => setShopPhone(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: 'none' }} />
+              <input type="text" placeholder={text.address} value={shopAddress} onChange={e => setShopAddress(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: 'none' }} />
+              <input type="text" placeholder={text.area} value={shopArea} onChange={e => setShopArea(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: 'none' }} />
+              <select value={shopType} onChange={e => setShopType(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: 'none' }}>
+                <option value="Cash">Cash (نقد)</option>
+                <option value="Credit">Credit (ادھار)</option>
+              </select>
+              <input type="number" placeholder={text.balance} value={shopBalance} onChange={e => setShopBalance(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: 'none' }} />
+            </>
+          )}
+
+          {activeTab === 'products' && (
+            <>
+              <input type="text" placeholder={text.name} value={prodName} onChange={e => setProdName(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: 'none' }} />
+              <input type="number" placeholder={text.price} value={prodPrice} onChange={e => setProdPrice(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: 'none' }} />
+              <select value={prodUnit} onChange={e => setProdUnit(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: 'none' }}>
+                <option value="KG">KG (کلو)</option>
+                <option value="Bag">Bag (بوری)</option>
+                <option value="Piece">Piece (عدد)</option>
+                <option value="Liter">Liter (لیٹر)</option>
+              </select>
+              <input type="text" placeholder={text.category} value={prodCategory} onChange={e => setProdCategory(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: 'none' }} />
+              <input type="date" value={prodExpiry} onChange={e => setProdExpiry(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: 'none' }} />
+            </>
+          )}
+
+          {activeTab === 'orders' && (
+            <p style={{ color: '#94a3b8' }}>آرڈر کا سسٹم جلد شامل کیا جائے گا (ڈیٹا بیس کے ساتھ)۔</p>
+          )}
+
+          {activeTab !== 'orders' && (
+            <button type="submit" style={{ padding: '10px', background: '#3b82f6', color: '#fff', border: 'none', borderRadius: '5px' }}>{text.addBtn}</button>
+          )}
         </form>
       </div>
 
       {/* لسٹ */}
       <div style={{ marginTop: '20px' }}>
         <h2>{text.listTitle}</h2>
-        {activeTab === 'staff' && staffList.map((item, i) => <li key={i} style={{ background: '#1e293b', padding: '10px', marginBottom: '5px', borderRadius: '5px' }}>👤 {item.name} - 📞 {item.phone}</li>)}
-        {activeTab === 'shops' && shopList.map((item, i) => <li key={i} style={{ background: '#1e293b', padding: '10px', marginBottom: '5px', borderRadius: '5px' }}>🏪 {item.name} - 📍 {item.address}</li>)}
-        {activeTab === 'products' && productList.map((item, i) => <li key={i} style={{ background: '#1e293b', padding: '10px', marginBottom: '5px', borderRadius: '5px' }}>📦 {item.name} - 💰 {item.price}</li>)}
+        {activeTab === 'staff' && staffList.map((item, i) => (
+          <li key={i} style={{ background: '#1e293b', padding: '10px', marginBottom: '5px', borderRadius: '5px', display: 'flex', justifyContent: 'space-between' }}>
+            <span>👤 {item.name} ({item.role}) - 📞 {item.phone} - 📍 {item.area}</span>
+            <span style={{ color: '#94a3b8', fontSize: '12px' }}>📅 {item.date}</span>
+          </li>
+        ))}
+        {activeTab === 'shops' && shopList.map((item, i) => (
+          <li key={i} style={{ background: '#1e293b', padding: '10px', marginBottom: '5px', borderRadius: '5px', display: 'flex', justifyContent: 'space-between' }}>
+            <span>🏪 {item.name} ({item.type}) - 📍 {item.area} - 💰 Bal: {item.balance}</span>
+            <span style={{ color: '#94a3b8', fontSize: '12px' }}>📅 {item.date}</span>
+          </li>
+        ))}
+        {activeTab === 'products' && productList.map((item, i) => (
+          <li key={i} style={{ background: '#1e293b', padding: '10px', marginBottom: '5px', borderRadius: '5px', display: 'flex', justifyContent: 'space-between' }}>
+            <span>📦 {item.name} ({item.unit}) - 💰 {item.price} - 🏷️ {item.category} - ⏳ {item.expiry}</span>
+            <span style={{ color: '#94a3b8', fontSize: '12px' }}>📅 {item.date}</span>
+          </li>
+        ))}
       </div>
     </main>
   );
-        }
+    }
