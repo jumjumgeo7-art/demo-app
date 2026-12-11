@@ -12,7 +12,6 @@ export default function Login() {
     e.preventDefault();
     if (email === 'admin@test.com' && password === '123456') {
       setMessage('✔️ کامیابی! ڈیش بورڈ پر جا رہے ہیں...');
-      // 1 سیکنڈ بعد ڈیش بورڈ پر بھیجیں
       setTimeout(() => {
         router.push('/dashboard');
       }, 1000);
@@ -54,4 +53,4 @@ export default function Login() {
       </div>
     </main>
   );
-    }
+}
